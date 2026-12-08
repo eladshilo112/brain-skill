@@ -14,7 +14,8 @@ The goal is a working `/brain` in Claude Code and `$brain` in Codex **on the mac
    - macOS, Linux or WSL: `bash scripts/install.sh`
    - If the user runs a tool inside WSL, install inside WSL as well, because each side has its own home folder.
    - Leave the brain model at its default unless the user named a model (`-BrainModel NAME` or `--brain-model NAME`).
-5. **Verify.** Run the same installer again with `-DryRun` or `--dry-run`. A clean install of both tools reports `0 new, 0 replaced, 19 unchanged`. Then confirm these exist: `~/.claude/skills/brain/SKILL.md`, `~/.claude/agents/brain-checker.md`, `~/.agents/skills/brain/SKILL.md`, `~/.codex/agents/brain-checker.toml`.
+   - The targets are `~/.claude` (Claude Code skills and agents), `~/.agents` (where Codex reads user skills) and `~/.codex` (Codex agents). Only for a non-standard setup, point the installer elsewhere with `-ClaudeHome`, `-AgentsHome`, `-CodexHome` or `--claude-home`, `--agents-home`, `--codex-home`.
+5. **Verify.** Run the same installer again with `-DryRun` or `--dry-run`. It must report `0 new` and `0 replaced`; a first install of both tools shows `19 unchanged` (fewer when only one tool was chosen). Then confirm these exist: `~/.claude/skills/brain/SKILL.md`, `~/.claude/agents/brain-checker.md`, `~/.agents/skills/brain/SKILL.md`, `~/.codex/agents/brain-checker.toml`.
 6. **Report in the user's language:** what was installed and where, the backup folder if one was made, that a new session is needed, how to invoke (`/brain <job>` in Claude Code, `$brain <job>` in Codex), and what you could not test, for example the other tool's invocation.
 
 Never create, overwrite or delete a `LOCAL.md`. Never delete or edit the user's other skills, agents, settings or instruction files. Never install packages for this.
