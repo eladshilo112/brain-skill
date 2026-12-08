@@ -4,7 +4,7 @@
 
 **brain** הוא סקיל ניהול שמריץ עבודה גדולה כצוות מתוכנן: השיחה הראשית מתכננת, מחליטה ושופטת, וסוכני משנה בתפקידי סייר, בונה ובודק עושים את העבודה בשטח. הוא מגיע בשתי גרסאות, כל אחת בפורמט הטבעי של הכלי שלה, אחת ל Claude Code ואחת ל Codex, ששתיהן נוצרות ממקור פרוטוקול אחד, ושום דבר לא מוכרז כגמור בלי בדיקה עצמאית.
 
-גרסה 2.0.0. רישיון MIT. הגרסה באנגלית: [README.md](README.md).
+גרסה 2.0.1. רישיון MIT. הגרסה באנגלית: [README.md](README.md).
 
 ## איך ריצה מתנהלת
 
@@ -33,21 +33,31 @@
 
 ## התקנה
 
-סקריפטי ההתקנה מעתיקים את הסקיל שנוצר ואת שלושת סוכני `brain-*`, שומרים גיבוי של כל קובץ שהם מחליפים, ולעולם לא נוגעים ב `LOCAL.md`. אפשר להוסיף `-DryRun` או `--dry-run` כדי לראות מה יקרה בלי לכתוב דבר.
+**הסוכן מתקין בשבילכם.** ב Claude Code או ב Codex, שרצים על המחשב שלכם, מדביקים:
 
-**Windows (PowerShell 5.1 ומעלה):**
+```text
+Install the brain skill from https://github.com/eladshilo112/brain-skill on this computer, for Claude Code and Codex. Follow AGENTS.md in that repository and verify the result.
+```
+
+הסוכן מוריד את המאגר, מריץ את המתקין, בודק את התוצאה ומדווח. הקובץ `AGENTS.md` גם מסביר לו מה לעשות כשהוא רץ בסביבת ענן או בסביבה מרוחקת, שבה התקנה לא מגיעה למחשב שלכם.
+
+**שורה אחת ב Windows (PowerShell 5.1 ומעלה, דורש Git):**
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install.ps1
+git clone --depth 1 https://github.com/eladshilo112/brain-skill.git; powershell -NoProfile -ExecutionPolicy Bypass -File brain-skill\scripts\install.ps1
 ```
 
-**macOS או Linux:**
+**שורה אחת ב macOS או Linux (דורש Git):**
 
 ```sh
-bash scripts/install.sh
+git clone --depth 1 https://github.com/eladshilo112/brain-skill.git && bash brain-skill/scripts/install.sh
 ```
 
-שני הסקריפטים מקבלים בחירת כלי (`-Tool claude|codex|both` או `--tool`) ותיקיות בית מותאמות.
+סקריפטי ההתקנה מעתיקים את הסקיל שנוצר ואת שלושת סוכני `brain-*` (19 קבצים לשני הכלים), שומרים גיבוי של כל קובץ שהם מחליפים, לא פונים לרשת ולעולם לא נוגעים ב `LOCAL.md`. אפשר להוסיף `-DryRun` או `--dry-run` כדי לראות מה יקרה בלי לכתוב דבר. שני הסקריפטים מקבלים בחירת כלי (`-Tool claude|codex|both` או `--tool`) ותיקיות בית מותאמות. אחרי ההתקנה פותחים שיחה חדשה.
+
+**בדיקת ההתקנה.** מריצים שוב את המתקין עם `-DryRun` או `--dry-run`: התקנה תקינה של שני הכלים מדווחת `0 new, 0 replaced, 19 unchanged`.
+
+**סביבות ענן וסביבות מרוחקות.** התקנה שנעשתה בתוך משימת ענן או מכולה מרוחקת נשארת שם, ובדרך כלל נעלמת בשיחה הבאה. מתקינים על המחשב שבו מריצים את הכלים, או מוסיפים את שורות ההתקנה לסקריפט ההכנה של הסביבה, כמתואר ב `AGENTS.md`.
 
 **העתקה ידנית.** מעתיקים לארבע תיקיות היעד האלה:
 
@@ -61,11 +71,9 @@ bash scripts/install.sh
 **כתוסף של Claude Code:**
 
 ```text
-/plugin marketplace add <owner>/brain-skill
+/plugin marketplace add eladshilo112/brain-skill
 /plugin install brain@brain-skill
 ```
-
-במקום `<owner>` כותבים את שם החשבון שמארח את המאגר.
 
 ## הפעלה
 

@@ -7,7 +7,7 @@ effort: high
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 ## This tool: Claude Code
 - **Team:** the subagents `brain-scout`, `brain-builder` and `brain-checker`. When this skill was installed as a plugin they are listed as `brain:brain-scout`, `brain:brain-builder` and `brain:brain-checker`. Fallback when one is missing: `Explore` for the scout, `general-purpose` for the builder and the checker.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+- **Agent install.** `AGENTS.md` tells a coding agent how to install, verify and report, and what to do when it is running in a cloud or remote sandbox where an install would not reach the user's computer. `CLAUDE.md` points to it.
+- **One-line install.** The README files give a prompt to paste to an agent and a single command for each platform, with the real repository address.
+- **Install check.** Running the installer again with a dry run is documented as the check: 19 files unchanged for both tools.
+
 ## 2.0.0
 
 Version 2 rewrites the protocol from evidence: a count over seven real runs of version 1 (73 delegations). Each change below answers a failure seen there.

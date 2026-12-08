@@ -190,8 +190,13 @@ def check_f_agent_names():
 
 
 PERSONAL_SCAN_DIRS = ("claude", "codex", "src", "tests")
-PERSONAL_SCAN_FILES = ("README.md", "README.he.md", "CHANGELOG.md", "SECURITY.md")
-URL_RE = re.compile(r"https?://", re.IGNORECASE)
+PERSONAL_SCAN_FILES = ("README.md", "README.he.md", "CHANGELOG.md", "SECURITY.md", "AGENTS.md", "CLAUDE.md")
+# The address of this repository is public by definition; it is the only link allowed
+# outside LICENSE, and its account name is not treated as personal data.
+OWN_REPO = "eladshilo112/brain-skill"
+OWN_ACCOUNT = OWN_REPO.split("/")[0]
+OWN_URL_PREFIX = "https:" + "//github.com/" + OWN_REPO
+URL_RE = re.compile(r"https?://[^\s`\"'<>)\]]*", re.IGNORECASE)
 URL_EXEMPT = {"LICENSE"}
 
 
@@ -212,6 +217,7 @@ def check_g_personal_data():
             problems.append(f"{rel(p)}: not UTF-8 text")
             continue
         for n, line in enumerate(text.split("\n"), 1):
+            line = line.replace(OWN_ACCOUNT, "")
             for pat in PERSONAL_PATTERNS:
                 if pat.search(line):
                     problems.append(f"{rel(p)}:{n}: matches {pat.pattern!r}")
@@ -260,8 +266,9 @@ def check_j_no_urls():
         except UnicodeDecodeError:
             continue
         for n, line in enumerate(text.split("\n"), 1):
-            if URL_RE.search(line):
-                problems.append(f"{rel(p)}:{n}: external URL")
+            for url in URL_RE.findall(line):
+                if url != OWN_URL_PREFIX and not url.startswith((OWN_URL_PREFIX + ".git", OWN_URL_PREFIX + "/")):
+                    problems.append(f"{rel(p)}:{n}: external URL")
     return problems
 
 
@@ -275,7 +282,7 @@ CHECKS = [
     ("g", "no personal data in shipped files and docs", check_g_personal_data),
     ("h", "JSON manifests", check_h_manifests),
     ("i", "no LOCAL.md in the repo", check_i_no_local_md),
-    ("j", "no http or https URL outside LICENSE", check_j_no_urls),
+    ("j", "no link outside this repository, except in LICENSE", check_j_no_urls),
 ]
 
 

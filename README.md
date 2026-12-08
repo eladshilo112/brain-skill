@@ -2,7 +2,7 @@
 
 **brain** is an orchestration skill that runs a large job as a planned team: the main session plans, decides and judges, while scout, builder and checker subagents do the legwork. It ships in two native forms, one for Claude Code and one for Codex, both generated from a single protocol source, and nothing is called done without an independent check.
 
-Version 2.0.0. Licence: MIT. Hebrew version: [README.he.md](README.he.md).
+Version 2.0.1. Licence: MIT. Hebrew version: [README.he.md](README.he.md).
 
 ## How a run goes
 
@@ -31,21 +31,31 @@ Taken from `references/orchestration.md`:
 
 ## Install
 
-The installers copy the generated skill and the three `brain-*` agents, back up any file they replace, and never touch `LOCAL.md`. Add `-DryRun` or `--dry-run` to see what would happen.
+**Let your agent do it.** In Claude Code or Codex, running on your own computer, paste:
 
-**Windows (PowerShell 5.1 or later):**
+```text
+Install the brain skill from https://github.com/eladshilo112/brain-skill on this computer, for Claude Code and Codex. Follow AGENTS.md in that repository and verify the result.
+```
+
+The agent clones the repository, runs the installer, checks the result and reports. `AGENTS.md` also tells it what to do when it is running in a cloud or remote sandbox, where an install would not reach your computer.
+
+**One line, Windows (PowerShell 5.1 or later, needs Git):**
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install.ps1
+git clone --depth 1 https://github.com/eladshilo112/brain-skill.git; powershell -NoProfile -ExecutionPolicy Bypass -File brain-skill\scripts\install.ps1
 ```
 
-**macOS or Linux:**
+**One line, macOS or Linux (needs Git):**
 
 ```sh
-bash scripts/install.sh
+git clone --depth 1 https://github.com/eladshilo112/brain-skill.git && bash brain-skill/scripts/install.sh
 ```
 
-Both accept a tool choice (`-Tool claude|codex|both`, `--tool ...`) and custom home folders.
+The installers copy the generated skill and the three `brain-*` agents (19 files for both tools), back up any file they replace, make no network calls and never touch `LOCAL.md`. Add `-DryRun` or `--dry-run` to see what would happen. Both accept a tool choice (`-Tool claude|codex|both`, `--tool ...`) and custom home folders. Open a new session after installing.
+
+**Check the install.** Run the installer again with `-DryRun` or `--dry-run`: a clean install of both tools reports `0 new, 0 replaced, 19 unchanged`.
+
+**Cloud and remote environments.** An install made inside a cloud task or a remote container stays there and is usually gone in the next session. Install on the computer where you run the tools, or add the install lines to the environment's setup script as described in `AGENTS.md`.
 
 **Manual copy.** Copy these into the four target folders:
 
@@ -59,11 +69,9 @@ Both accept a tool choice (`-Tool claude|codex|both`, `--tool ...`) and custom h
 **Claude Code plugin:**
 
 ```text
-/plugin marketplace add <owner>/brain-skill
+/plugin marketplace add eladshilo112/brain-skill
 /plugin install brain@brain-skill
 ```
-
-Replace `<owner>` with the account that hosts this repository.
 
 ## Invoke
 
