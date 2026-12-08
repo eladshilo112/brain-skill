@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brain"
+  short_description: "Run a large job as a planned team with an independent check"
+policy:
+  allow_implicit_invocation: false

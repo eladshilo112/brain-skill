@@ -1,0 +1,6 @@
+{
+  "name": "brain",
+  "version": "2.0.0",
+  "description": "Runs a large job as a planned team of scout, builder and checker subagents, with an independent check before anything is called done.",
+  "license": "MIT"
+}

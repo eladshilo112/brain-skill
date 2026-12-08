@@ -1,0 +1,6 @@
+LOCAL.md
+__pycache__/
+*.pyc
+.venv/
+backups/
+.private-terms

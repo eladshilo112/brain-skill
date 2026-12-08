@@ -1,0 +1,13 @@
+{
+  "name": "brain-skill",
+  "owner": {
+    "name": "Elad Shilo"
+  },
+  "plugins": [
+    {
+      "name": "brain",
+      "source": "./claude",
+      "description": "The brain skill and its scout, builder and checker subagents for Claude Code."
+    }
+  ]
+}
