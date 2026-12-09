@@ -1,10 +1,10 @@
 ---
 name: brain
-description: "Runs a large job as a coordinated team. The main agent plans, decides and judges; scout, builder and checker subagents do the legwork; nothing is called done without an independent check. Use only when the user explicitly invokes $brain."
+description: "Runs a large job as a coordinated team. The main agent designs the team from the goal, plans, decides and judges; scout, builder and checker subagents do the legwork; everything the run opens is closed or handed over; nothing is called done without an independent check. Use only when the user explicitly invokes $brain."
 license: MIT
 compatibility: Codex CLI or IDE extension with subagents enabled.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 ## This tool: Codex
 - **Invocation:** run only when the user explicitly selects this skill. The text after the invocation is the job and its definition of done. If it is missing, ask for it.
@@ -14,5 +14,6 @@ metadata:
 - **Models:** agents inherit the session model. Each agent file sets its own reasoning effort, and a role file's effort wins over a value passed at spawn, so rung 2 of the retry ladder means the built-in `worker` at higher effort or a stronger session model. This skill does not authorize another provider's CLI or any paid service.
 - **Local rules file:** `LOCAL.md` in this skill's folder.
 - **References:** the `references/` folder next to this file.
+- **Role card template:** `assets/role-card.md` next to this file.
 
 <!-- PROTOCOL -->

@@ -9,16 +9,7 @@ Draw the parts as a dependency list: for each part, which other parts must finis
 When two parallel parts meet at an interface (a function signature, a file format, a schema, a route), write that contract down first, in a file both briefs list under SOURCES. Parallel builders that guess each other's interface produce work that does not join.
 
 ## 3. Choose the right container for each part
-Use the smallest container that fits.
-
-| Container | Use it when | Notes |
-|---|---|---|
-| Inline, by the brain | A few tool calls, or a chain of dependent steps | No brief needed |
-| Subagent | An independent part whose result you need in this run | The default |
-| Subagent in its own worktree or branch | Two or more builders write code in the same repository at once | See section 4 |
-| Separate session or thread | The work outlives this run, ends in its own branch or pull request, or the user wants to steer it apart | Only when the user asks for it or approves it; give it a complete standalone brief |
-| Remote or cloud environment | The user asked for it by name | Never chosen by the brain alone |
-| Script or background process | Arithmetic, counting, validation, long builds and test suites | No model; read its output, do not poll it |
+Use the smallest container that fits: inline by the brain, a subagent, a subagent in its own worktree, a separate session, a scheduled process, another environment. The four placement questions and how each container is opened in each tool are in `references/team-design.md` section 3. Whatever you open goes into the registry of `references/lifecycle.md`.
 
 ## 4. Isolate parallel writers
 - Different files in the same checkout: allowed when the OWNS lists share nothing.
@@ -35,7 +26,7 @@ For any team run, keep one table in the state note and update it after every wav
 | # | Role | Part | Owns | Container | Status | Evidence |
 |---|---|---|---|---|---|---|
 
-Status is one of: briefed, running, returned, verified, failed, merged. The ledger is what makes a run resumable after an interruption and auditable at the end.
+Status is one of: briefed, running, returned, verified, failed, merged. Evidence also holds, for a failed row, the rung of the retry ladder it reached, and for a checker row, how many findings it made and how many were fixed. The ledger is what makes a run resumable after an interruption and auditable at the end. Everything else the run opens (sessions, branches, worktrees, schedules) goes into the registry next to it; see `references/lifecycle.md`.
 
 ## 7. Scale the team to the job
 
@@ -60,4 +51,4 @@ Read its status or partial output before doing anything. Never resubmit blind, a
 One brain owns one project root. A change in another repository, project or environment is outside the project: it needs the user's approval and its own brief, and its result returns as a report, not as shared state.
 
 ## 11. Close the run
-After the final report, name one thing the run showed should change in the local rules or in a brief, and offer it to the user. Do not change standing rules yourself.
+Close out by the registry first: every row closed or handed over (`references/lifecycle.md` section 2). After the final report, name one thing the run showed should change in the local rules or in a brief, and offer it to the user. Do not change standing rules yourself.

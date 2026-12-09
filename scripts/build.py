@@ -50,26 +50,41 @@ def expected_outputs() -> dict[str, bytes]:
     refs = sorted((SRC / "references").glob("*.md"))
     if not refs:
         raise SystemExit("build: no files in src/references/")
+    assets = sorted((SRC / "assets").glob("*.md"))
     local_example = _read(SRC / "LOCAL.example.md")
     for tool in TOOLS:
         base = f"{tool}/skills/brain"
         out[f"{base}/SKILL.md"] = render_skill(tool)
         for ref in refs:
             out[f"{base}/references/{ref.name}"] = _ensure_final_newline(_read(ref))
+        for asset in assets:
+            out[f"{base}/assets/{asset.name}"] = _ensure_final_newline(_read(asset))
         out[f"{base}/LOCAL.example.md"] = _ensure_final_newline(local_example)
     out["codex/skills/brain/agents/openai.yaml"] = _ensure_final_newline(_read(SRC / "openai.yaml"))
     return {path: text.encode("utf-8") for path, text in sorted(out.items())}
 
 
+MANAGED_DIRS = ("references", "assets")
+
+
 def drift() -> list[str]:
     """Return a list of human-readable drift problems (empty when in sync)."""
     problems = []
-    for rel, data in expected_outputs().items():
+    expected = expected_outputs()
+    for rel, data in expected.items():
         target = ROOT / rel
         if not target.is_file():
             problems.append(f"missing: {rel}")
         elif target.read_bytes() != data:
             problems.append(f"differs: {rel}")
+    for tool in TOOLS:
+        for sub in MANAGED_DIRS:
+            folder = ROOT / tool / "skills" / "brain" / sub
+            if folder.is_dir():
+                for p in sorted(folder.glob("*.md")):
+                    rel = p.relative_to(ROOT).as_posix()
+                    if rel not in expected:
+                        problems.append(f"extra: {rel} (no source in src/{sub}/)")
     return problems
 
 

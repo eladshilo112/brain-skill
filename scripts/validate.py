@@ -129,23 +129,34 @@ def check_c_frontmatter_keys():
     return problems
 
 
+SHIPPED_DIRS = ("references", "assets")
+
+
 def check_d_references():
+    """references/ and assets/: the shipped set and bytes equal src/, and every
+    mention of references/<name>.md or assets/<name>.md resolves to a shipped file."""
     problems = []
-    ref_re = re.compile(r"references/([A-Za-z0-9._-]+\.md)")
-    src_refs = {p.name: p.read_bytes() for p in (ROOT / "src" / "references").glob("*.md")}
+    mention_re = re.compile(r"(?<![A-Za-z0-9_-])(references|assets)/([A-Za-z0-9._-]+\.md)")
+    src_sets = {
+        sub: {p.name: p.read_bytes() for p in (ROOT / "src" / sub).glob("*.md")} for sub in SHIPPED_DIRS
+    }
     for tool in TOOLS:
         skill_dir = ROOT / tool / "skills" / "brain"
-        docs = [skill_dir / "SKILL.md"] + sorted((skill_dir / "references").glob("*.md"))
+        docs = [skill_dir / "SKILL.md"]
+        for sub in SHIPPED_DIRS:
+            docs += sorted((skill_dir / sub).glob("*.md"))
         for doc in docs:
-            for name in ref_re.findall(read_text(doc)):
-                if not (skill_dir / "references" / name).is_file():
-                    problems.append(f"{rel(doc)} mentions references/{name}, missing in {rel(skill_dir)}")
-        shipped = {p.name: p.read_bytes() for p in (skill_dir / "references").glob("*.md")}
-        if set(shipped) != set(src_refs):
-            problems.append(f"{tool}: reference set {sorted(shipped)} != src {sorted(src_refs)}")
-        for name, data in src_refs.items():
-            if name in shipped and shipped[name] != data:
-                problems.append(f"{tool}/skills/brain/references/{name} differs from src/references/{name}")
+            for sub, name in sorted(set(mention_re.findall(read_text(doc)))):
+                if not (skill_dir / sub / name).is_file():
+                    problems.append(f"{rel(doc)} mentions {sub}/{name}, missing in {rel(skill_dir)}")
+        for sub in SHIPPED_DIRS:
+            src_files = src_sets[sub]
+            shipped = {p.name: p.read_bytes() for p in (skill_dir / sub).glob("*.md")}
+            if set(shipped) != set(src_files):
+                problems.append(f"{tool}: {sub} set {sorted(shipped)} != src {sorted(src_files)}")
+            for name, data in src_files.items():
+                if name in shipped and shipped[name] != data:
+                    problems.append(f"{tool}/skills/brain/{sub}/{name} differs from src/{sub}/{name}")
     return problems
 
 
@@ -272,17 +283,76 @@ def check_j_no_urls():
     return problems
 
 
+def _head_version(path: Path) -> str | None:
+    meta = frontmatter(path).get("metadata", "")
+    m = re.search(r"(?m)^version:\s*[\"']?([^\"'\s]+)[\"']?\s*$", meta)
+    return m.group(1) if m else None
+
+
+def _line_version(path: Path, pattern: str) -> str | None:
+    m = re.search(pattern, read_text(path))
+    return m.group(1) if m else None
+
+
+def check_k_one_version():
+    sources = {}
+    for head in ("claude.head.md", "codex.head.md"):
+        sources[f"src/{head} metadata.version"] = _head_version(ROOT / "src" / head)
+    plugin = json.loads(read_text(ROOT / "claude" / ".claude-plugin" / "plugin.json"))
+    sources["claude/.claude-plugin/plugin.json version"] = plugin.get("version")
+    sources["README.md 'Version X.'"] = _line_version(ROOT / "README.md", r"(?m)^Version (\S+?)\.(?:\s|$)")
+    sources["README.he.md version line"] = _line_version(ROOT / "README.he.md", r"(?m)^גרסה (\S+?)\.(?:\s|$)")
+    sources["CHANGELOG.md first '## X'"] = _line_version(ROOT / "CHANGELOG.md", r"(?m)^## (\S+)")
+    problems = [f"{where}: not found" for where, v in sources.items() if not v]
+    found = {v for v in sources.values() if v}
+    if len(found) > 1:
+        problems.append("versions differ: " + "; ".join(f"{w} = {v}" for w, v in sources.items() if v))
+    return problems
+
+
+COUNT_DOCS = ("README.md", "README.he.md", "AGENTS.md")
+COUNT_RE = re.compile(r"(?<![\d.])(\d+) (files|unchanged|new|קבצים)(?![A-Za-z֐-׿])")
+
+
+def installed_file_count() -> int:
+    """Files the installers copy: both skill folders plus the brain-* agent files."""
+    n = 0
+    for tool, agent_glob in (("claude", "brain-*.md"), ("codex", "brain-*.toml")):
+        n += sum(1 for p in (ROOT / tool / "skills" / "brain").rglob("*") if p.is_file())
+        n += sum(1 for p in (ROOT / tool / "agents").glob(agent_glob) if p.is_file())
+    return n
+
+
+def check_l_file_counts():
+    problems = []
+    n = installed_file_count()
+    for name in COUNT_DOCS:
+        p = ROOT / name
+        if not p.is_file():
+            problems.append(f"{name} missing")
+            continue
+        for line_no, line in enumerate(read_text(p).split("\n"), 1):
+            for num, word in COUNT_RE.findall(line):
+                if word == "new" and num == "0":
+                    continue
+                if int(num) != n:
+                    problems.append(f"{name}:{line_no}: '{num} {word}' but the installers copy {n} files")
+    return problems
+
+
 CHECKS = [
     ("a", "generated files match the sources (no drift)", check_a_no_drift),
     ("b", "SKILL.md name, description and length", check_b_skill_basics),
     ("c", "SKILL.md frontmatter keys allowed per tool", check_c_frontmatter_keys),
-    ("d", "references exist and match src/references", check_d_references),
+    ("d", "references and assets exist and match src/references and src/assets", check_d_references),
     ("e", "agent files well formed", check_e_agents),
     ("f", "agents named in the head files exist for both tools", check_f_agent_names),
     ("g", "no personal data in shipped files and docs", check_g_personal_data),
     ("h", "JSON manifests", check_h_manifests),
     ("i", "no LOCAL.md in the repo", check_i_no_local_md),
     ("j", "no link outside this repository, except in LICENSE", check_j_no_urls),
+    ("k", "one version everywhere", check_k_one_version),
+    ("l", "stated file counts match what the installers copy", check_l_file_counts),
 ]
 
 

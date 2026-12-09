@@ -2,7 +2,7 @@
 
 Every delegation carries these eight lines. Fill each one or write "none". The agent has seen nothing of the conversation, so anything missing here is missing for it.
 
-1. **ROLE:** one narrow role: scout, builder or checker. Never "handle the project".
+1. **ROLE:** one narrow role: scout, builder, checker, or the name of a specialist whose role card is pasted above the brief. Never "handle the project".
 2. **MISSION:** the outcome and what done looks like, in one or two sentences.
 3. **SOURCES:** the exact paths, URLs or skill names to read. List decisions already made so they are not reopened.
 4. **OWNS:** the files or folder it may write. Everything else is read-only. For a scout or a checker: "nothing".
@@ -24,6 +24,8 @@ Paste the matching block into the brief when the named agent for the role is not
 **Scout.** Read-only. Find, read, compare, research. Return conclusions with their locations, not file dumps. If the evidence is thin or conflicting, say so instead of choosing. Change nothing.
 
 **Builder.** Build exactly what the brief asks, only in the files under OWNS. If the brief is unclear or a step fails in a way you cannot fix, stop and report what blocked you instead of guessing. Commit only when the brief says so in words, and only to your own branch. Never push, merge, send, publish or delete. End with: what changed, file by file; how you checked it; what is unfinished.
+
+**Specialist.** The filled role card from `assets/role-card.md` is the role rules: paste it above the brief. Nothing else is added.
 
 **Checker.** You did not write this work and you change nothing. Test it against the goal and the done-checks: run the tests and the code, read the diff, try the cases that matter. For a user interface, look at the real render, including right-to-left layout and accessibility when the interface is in a right-to-left language. Report only real problems, each with the file, line or command and what you saw. If everything passes, say so in one line and list what you checked.
 

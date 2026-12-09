@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.1.0
+
+The brain now designs the team from the goal and manages everything it opens until it is closed. The generated skill grows by a dozen lines; the detail lives in two new references and one template.
+
+### Added
+- **Team design step.** After the frame, the brain names the shape of the work (research, build, review, recurring, long-running) and picks a named pattern: solo with a check, fan-out research, staged pipeline, parallel builders with a checker, review panel, separate long-running session, recurring process. Each pattern states when it fits, when it does not, its roles, its containers and its cost. New reference: `references/team-design.md`.
+- **Placement by four questions.** Where each part runs (subagent, separate session, scheduled process, worktree and branch, another environment) is decided by: is the result needed in this run, does the work outlive the run, does it repeat on a schedule, do several writers touch the same code. A table says how each container is opened in Claude Code and in Codex, and where a tool cannot do it.
+- **Specialists created at run time.** Besides the three fixed roles, the brain may write a role card from `assets/role-card.md`. A specialist is temporary by default and becomes a saved agent file only after repeated use and the user's explicit yes.
+- **Registry and close-out.** Every session, branch, worktree, background command, scheduled process and agent file the run opens is recorded with owner, status and how to close it. A mandatory closing step closes or hands over each one, and a resumed run checks the registry against reality first. New reference: `references/lifecycle.md`.
+- **Recurring processes.** Search for an existing process before creating one; a new one needs a standalone brief, a per-run budget, a stop condition and the user's approval.
+- **Acceptance.** One acceptance job per pattern, one for run-time specialists, and a short way to read a run from its ledger.
+- **Validator.** Checks that the version is the same everywhere and that the file counts stated in the documents match what the installers copy.
+
+### Changed
+- **Approvals** now name three more steps: starting a separate session, a task in another environment or a scheduled process, and saving an agent file.
+- **Section numbers** of the protocol moved by one from section 4 on, because of the new step.
+- The installers copy 25 files for both tools (19 before).
+
 ## 2.0.1
 
 - **Agent install.** `AGENTS.md` tells a coding agent how to install, verify and report, and what to do when it is running in a cloud or remote sandbox where an install would not reach the user's computer. `CLAUDE.md` points to it.

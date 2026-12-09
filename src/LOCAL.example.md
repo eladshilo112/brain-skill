@@ -7,4 +7,5 @@ Copy this file to `LOCAL.md` in the installed skill folder and edit it. The inst
 - **Extra approvals:** also ask before <for example: editing shared spreadsheets, touching the production branch>.
 - **Records:** save the state note of a long run to <path or procedure>. Do not create a second status file for a task that already has one.
 - **Reviewers:** for <kind of deliverable> use <named reviewer agent or tool> as the checker.
+- **Existing processes:** before creating a scheduled process, also search <where your list of running processes and automations is kept>.
 - **Machine limits:** do not start a new agent when <condition, for example memory use is above 88%>.
