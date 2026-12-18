@@ -23,10 +23,10 @@ If the project has a code graph or index (for example a Graphify output folder),
 ## 6. Keep a run ledger
 For any team run, keep one table in the state note and update it after every wave:
 
-| # | Role | Part | Owns | Container | Status | Evidence |
-|---|---|---|---|---|---|---|
+| # | Role | Part | Owns | Container | Status | Evidence | Model/effort | Tokens/cost | Minutes | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
 
-Status is one of: briefed, running, returned, verified, failed, merged. Evidence also holds, for a failed row, the rung of the retry ladder it reached, and for a checker row, how many findings it made and how many were fixed. The ledger is what makes a run resumable after an interruption and auditable at the end. Everything else the run opens (sessions, branches, worktrees, schedules) goes into the registry next to it; see `references/lifecycle.md`.
+Status is one of: briefed, running, returned, verified, failed, merged. Model/effort records the tier and effort actually used. Tokens/cost is only a number the tool itself reports; if the tool does not expose one, write `unknown`, never an estimate. Minutes is wall-clock time for the delegation. Verdict is one of: `verified`, `false-done`, `failed`, `blocked`; `false-done` means the agent reported it had finished and the independent check, or the brain, found the work does not meet the done-checks. Evidence also holds, for a failed row, the rung of the retry ladder it reached, and for a checker row, how many findings it made and how many were fixed. The ledger is what makes a run resumable after an interruption and auditable at the end. Everything else the run opens (sessions, branches, worktrees, schedules) goes into the registry next to it; see `references/lifecycle.md`.
 
 ## 7. Scale the team to the job
 
@@ -51,4 +51,4 @@ Read its status or partial output before doing anything. Never resubmit blind, a
 One brain owns one project root. A change in another repository, project or environment is outside the project: it needs the user's approval and its own brief, and its result returns as a report, not as shared state.
 
 ## 11. Close the run
-Close out by the registry first: every row closed or handed over (`references/lifecycle.md` section 2). After the final report, name one thing the run showed should change in the local rules or in a brief, and offer it to the user. Do not change standing rules yourself.
+Close out by the registry first: every row closed or handed over (`references/lifecycle.md` section 2). Add one summary line to the state note: `delegations used/budget · verified X · false-done Y · checker findings Z (fixed W) · tokens/cost if known · minutes`. After the final report, name one thing the run showed should change in the local rules or in a brief, and offer it to the user. Do not change standing rules yourself.

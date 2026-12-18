@@ -4,7 +4,7 @@ description: "Runs a large job as a coordinated team. The main agent designs the
 license: MIT
 compatibility: Codex CLI or IDE extension with subagents enabled.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 ## This tool: Codex
 - **Invocation:** run only when the user explicitly selects this skill. The text after the invocation is the job and its definition of done. If it is missing, ask for it.
@@ -95,4 +95,5 @@ When rules disagree, the stricter one wins: local rules may add approvals, and n
 - Record everything the run opens in the registry (`references/lifecycle.md`) when you open it, with its owner, its status and how to close it. On resume, the registry is checked against reality before anything new starts.
 - Before the first long step, save a short state note where the project keeps task records (if there is no such place, keep it in the conversation, or in a file as soon as the registry holds a row): goal, done-checks, what is finished, what is open. On resume, check that note against the user's latest request and the real artifacts before continuing.
 - Give a one-line update every few steps.
+- Close the run in the state note with one summary line: `delegations used/budget · verified X · false-done Y · checker findings Z (fixed W) · tokens/cost if known · minutes`. Tokens/cost is only a number the tool itself reports; if it does not expose one, write `unknown`, never an estimate.
 - End with a report in the user's language: what was done; the evidence; the checker's verdict; which tools, models and agents were actually used; delegations used against the budget; what was closed and what was handed over to whom; what is still open.

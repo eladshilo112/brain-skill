@@ -4,7 +4,7 @@ description: "Runs a large job as a coordinated team. The main agent designs the
 license: MIT
 compatibility: Codex CLI or IDE extension with subagents enabled.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 ## This tool: Codex
 - **Invocation:** run only when the user explicitly selects this skill. The text after the invocation is the job and its definition of done. If it is missing, ask for it.

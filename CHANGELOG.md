@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0
+
+The ledger now accumulates across runs, so routing decisions can come from numbers instead of impressions. No new infrastructure: four columns, one summary line, one learning rule.
+
+### Added
+- **Ledger columns.** Model/effort, Tokens/cost, Minutes and Verdict join the run ledger. Tokens/cost is only a number the tool itself reports, otherwise `unknown`, never an estimate. Verdict is `verified`, `false-done`, `failed` or `blocked`; `false-done` means the agent reported it had finished and the independent check found the work does not meet the done-checks.
+- **Run summary line.** Every run closes in the state note with one line: delegations used/budget, verified, false-done, checker findings and how many were fixed, tokens/cost if known, minutes.
+- **Learning rule.** After 5 team runs, summarize cost and minutes by role and model, the false-done rate and recurring checker findings. Change routing only on a repeated pattern, proposed to the user. If the ledgers answer none of those questions after 5 runs, remove the extra columns.
+
 ## 2.1.0
 
 The brain now designs the team from the goal and manages everything it opens until it is closed. The generated skill grows by a dozen lines; the detail lives in two new references and one template.

@@ -29,6 +29,9 @@ Rules that follow from real cost data:
 - Do not downgrade the model for precision work (pricing, financial tables, legal text) to save cost.
 - A review by a different model family finds different mistakes. When a second tool is installed and the user has allowed it, a read-only review of the finished work by the other tool is worth one delegation on high-stakes jobs.
 
+## Learn from the ledgers
+After 5 team runs, summarize from the run ledgers: cost and minutes by role and model, the false-done rate, and recurring checker findings. Change routing only when the data shows a repeated pattern, and propose the change to the user; never change standing rules on your own. If after 5 runs the ledgers answer none of those questions, remove the extra columns and return to the previous version.
+
 ## Other providers
 - **Gemini:** no adapter is shipped, because none has been verified. If a Gemini CLI is present, its natural use is a scout over context too large for the session. It is another provider: section 11 of the protocol applies, so ask first.
 - **Any other CLI or paid API:** same rule. The skill never authorizes one on its own.

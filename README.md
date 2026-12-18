@@ -2,7 +2,7 @@
 
 **brain** is an orchestration skill that runs a large job as a planned team: the main session plans, decides and judges, while scout, builder and checker subagents do the legwork. It ships in two native forms, one for Claude Code and one for Codex, both generated from a single protocol source, and nothing is called done without an independent check.
 
-Version 2.1.0. Licence: MIT. Hebrew version: [README.he.md](README.he.md).
+Version 2.2.0. Licence: MIT. Hebrew version: [README.he.md](README.he.md).
 
 ## How a run goes
 
